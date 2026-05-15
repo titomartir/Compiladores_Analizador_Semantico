@@ -1,0 +1,244 @@
+/* ===================================================================
+   Especificación CUP para el Analizador Sintáctico JSON
+   Proyecto Final - Compiladores
+   =================================================================== */
+
+package com.compilador.analizador;
+
+import java_cup.runtime.*;
+import java.util.*;
+
+/* ===================================================================
+   DECLARACIONES PARA CUP
+   =================================================================== */
+
+parser code {:
+    // Método para reportar errores sintácticos
+    public void report_error(String message, Object info) {
+        System.err.println("Error sintáctico: " + message);
+        if (info instanceof Symbol) {
+            Symbol sym = (Symbol)info;
+            System.err.println("En línea " + sym.left + ", columna " + sym.right);
+        }
+    }
+    
+    public void report_fatal_error(String message, Object info) {
+        report_error(message, info);
+        System.exit(1);
+    }
+:};
+
+/* ===================================================================
+   TERMINALES (Tokens generados por JFlex)
+   =================================================================== */
+
+terminal Double NUMERO;
+terminal String STRING;
+terminal String IDENTIFICADOR;
+
+// Símbolos de estructura JSON
+terminal LLAVE_ABRE;        // {
+terminal LLAVE_CIERRA;      // }
+terminal CORCHETE_ABRE;     // [
+terminal CORCHETE_CIERRA;   // ]
+terminal DOS_PUNTOS;        // :
+terminal COMA;              // ,
+
+// Palabras clave JSON
+terminal Boolean VERDADERO; // true
+terminal Boolean FALSO;     // false
+terminal Object NULO;       // null
+
+// Operadores aritméticos
+terminal String SUMA;
+terminal String MULTIPLICACION;
+terminal String DIVISION;
+terminal String RESTA;
+
+// Palabras clave para operaciones
+terminal String OPERACION;
+
+/* ===================================================================
+   NO-TERMINALES (Símbolos derivados)
+   =================================================================== */
+
+non terminal Object json;
+non terminal Object valor;
+non terminal Object objeto;
+non terminal Object array;
+non terminal List<Object> pares;
+non terminal Object par;
+non terminal List<Object> elementos;
+non terminal Object operacion;
+non terminal List<Double> numeros;
+
+/* ===================================================================
+   PRECEDENCIA Y ASOCIATIVIDAD
+   =================================================================== */
+
+/* Sin necesidad especial de precedencia en este contexto */
+
+/* ===================================================================
+   REGLAS DE PRODUCCIÓN
+   =================================================================== */
+
+start with json;
+
+/* Regla inicial: JSON puede ser un objeto, array o valor simple */
+json ::= valor:v
+            {:
+                RESULT = v;
+            :}
+        ;
+
+/* Objeto JSON: { pares } o {} */
+objeto ::= LLAVE_ABRE pares:p LLAVE_CIERRA
+            {:
+                LinkedHashMap<String, Object> obj = new LinkedHashMap<>();
+                if (p != null) {
+                    for (Object item : p) {
+                        if (item instanceof LinkedHashMap) {
+                            LinkedHashMap<String, Object> par = (LinkedHashMap<String, Object>)item;
+                            obj.putAll(par);
+                        }
+                    }
+                }
+                RESULT = obj;
+            :}
+        | LLAVE_ABRE LLAVE_CIERRA
+            {:
+                RESULT = new LinkedHashMap<String, Object>();
+            :}
+        ;
+
+/* Lista de pares clave-valor */
+pares ::= par:p
+            {:
+                List<Object> lista = new ArrayList<>();
+                lista.add(p);
+                RESULT = lista;
+            :}
+        | pares:ps COMA par:p
+            {:
+                ps.add(p);
+                RESULT = ps;
+            :}
+        ;
+
+/* Un par clave-valor */
+par ::= STRING:s DOS_PUNTOS valor:v
+            {:
+                LinkedHashMap<String, Object> par = new LinkedHashMap<>();
+                par.put(s, v);
+                RESULT = par;
+            :}
+        ;
+
+/* Array JSON: [elementos] o [] */
+array ::= CORCHETE_ABRE elementos:e CORCHETE_CIERRA
+            {:
+                RESULT = e;
+            :}
+        | CORCHETE_ABRE CORCHETE_CIERRA
+            {:
+                RESULT = new ArrayList<>();
+            :}
+        ;
+
+/* Lista de elementos en un array */
+elementos ::= valor:v
+            {:
+                List<Object> lista = new ArrayList<>();
+                lista.add(v);
+                RESULT = lista;
+            :}
+            | elementos:es COMA valor:v
+            {:
+                es.add(v);
+                RESULT = es;
+            :}
+            ;
+
+/* Valores JSON válidos */
+valor ::= objeto:o
+            {:
+                RESULT = o;
+            :}
+        | array:a
+            {:
+                RESULT = a;
+            :}
+        | STRING:s
+            {:
+                RESULT = s;
+            :}
+        | NUMERO:n
+            {:
+                RESULT = n;
+            :}
+        | VERDADERO:v
+            {:
+                RESULT = v;
+            :}
+        | FALSO:f
+            {:
+                RESULT = f;
+            :}
+        | NULO
+            {:
+                RESULT = null;
+            :}
+        | operacion:op
+            {:
+                RESULT = op;
+            :}
+        ;
+
+/* Operación aritmética: suma, multiplicación, etc. */
+operacion ::= SUMA:s CORCHETE_ABRE numeros:nums CORCHETE_CIERRA
+            {:
+                double[] operandos = new double[nums.size()];
+                for (int i = 0; i < nums.size(); i++) {
+                    operandos[i] = nums.get(i);
+                }
+                RESULT = new Suma(operandos);
+            :}
+            | MULTIPLICACION:m CORCHETE_ABRE numeros:nums CORCHETE_CIERRA
+            {:
+                double[] operandos = new double[nums.size()];
+                for (int i = 0; i < nums.size(); i++) {
+                    operandos[i] = nums.get(i);
+                }
+                RESULT = new Multiplicacion(operandos);
+            :}
+            | DIVISION:d CORCHETE_ABRE numeros:nums CORCHETE_CIERRA
+            {:
+                double[] operandos = new double[nums.size()];
+                for (int i = 0; i < nums.size(); i++) {
+                    operandos[i] = nums.get(i);
+                }
+                RESULT = new Division(operandos);
+            :}
+            | RESTA:r CORCHETE_ABRE numeros:nums CORCHETE_CIERRA
+            {:
+                double[] operandos = new double[nums.size()];
+                for (int i = 0; i < nums.size(); i++) {
+                    operandos[i] = nums.get(i);
+                }
+                RESULT = new Resta(operandos);
+            :}
+            ;
+
+/* Lista de números para operaciones */
+numeros ::= NUMERO:n
+            {:
+                List<Double> lista = new ArrayList<>();
+                lista.add(n);
+                RESULT = lista;
+            :}
+            | numeros:ns COMA NUMERO:n
+            {:
+                ns.add(n);
+                RESULT = ns;
+            :}
+            ;

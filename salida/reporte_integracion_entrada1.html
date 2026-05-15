@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte Semantico</title>
+  <style>
+    :root { --bg:#f4f7fb; --card:#ffffff; --text:#1c2431; --muted:#5d6b82; --line:#d8e0ee; --accent:#0f766e; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; font-family: 'Segoe UI', Tahoma, sans-serif; background: radial-gradient(circle at top left,#e6eefc,#f4f7fb 55%); color:var(--text); }
+    .contenedor { max-width:980px; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 10px 30px rgba(22,34,64,0.08); }
+    .cabecera { padding:20px 24px; border-bottom:1px solid var(--line); background:linear-gradient(120deg,#0f766e,#0b4f6c); color:#fff; }
+    .cabecera h1 { margin:0; font-size:22px; }
+    .cabecera p { margin:8px 0 0; opacity:0.9; }
+    .bloque { padding:18px 24px; border-bottom:1px solid var(--line); }
+    .etiqueta { color:var(--muted); font-size:13px; margin-bottom:6px; }
+    .valor { font-size:18px; font-weight:600; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { border-bottom:1px solid var(--line); padding:10px 8px; text-align:left; }
+    th { background:#eef3fb; color:#29415e; font-size:13px; letter-spacing:0.3px; text-transform:uppercase; }
+    tr:hover td { background:#f9fbff; }
+    .resultado-final { display:inline-block; padding:8px 12px; border-radius:8px; background:#e6fffa; color:#134e4a; border:1px solid #99f6e4; }
+    .pie { padding:12px 24px; color:var(--muted); font-size:12px; }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <div class="cabecera">
+      <h1>Reporte Integracion entrada1</h1>
+      <p>Reporte de evaluacion semantica de operaciones aritmeticas</p>
+    </div>
+    <div class="bloque">
+      <div class="etiqueta">Expresion evaluada</div>
+      <div class="valor">(2*3)+(2+2+3)</div>
+    </div>
+    <div class="bloque">
+      <div class="etiqueta">Resultado final</div>
+      <div class="resultado-final">(2*3)+(2+2+3) = 13</div>
+    </div>
+    <div class="bloque">
+      <div class="etiqueta">Paso a paso</div>
+      <table>
+        <thead><tr><th>Paso</th><th>Operando 1</th><th>Operador</th><th>Operando 2</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>2</td><td>*</td><td>3</td><td>6</td></tr>
+          <tr><td>2</td><td>2</td><td>+</td><td>2</td><td>4</td></tr>
+          <tr><td>3</td><td>4</td><td>+</td><td>3</td><td>7</td></tr>
+          <tr><td>4</td><td>6</td><td>+</td><td>7</td><td>13</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pie">Generado el 2026-05-11 18:47:49</div>
+  </div>
+</body>
+</html>

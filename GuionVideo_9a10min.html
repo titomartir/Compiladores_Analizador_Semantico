@@ -1,0 +1,160 @@
+<h1 id="guion-de-video-9-a-10-minutos">Guion de Video (9 a 10
+minutos)</h1>
+<p>Duracion objetivo: 9 minutos 30 segundos.</p>
+<h2 id="presentacion">0:00 - 0:35 | Presentacion</h2>
+<p>Texto para leer: Hola, en este video presento mi proyecto final de
+Compiladores. El proyecto consiste en un analizador semantico en Java,
+usando JFlex y CUP, que procesa entradas JSON con operaciones
+aritmeticas, calcula resultados y genera reportes HTML con el paso a
+paso.</p>
+<p>En pantalla mostrar: - Carpeta del proyecto completa en el explorador
+de VS Code.</p>
+<p>Archivo recomendado para mostrar: - <a
+href="README.md">README.md</a></p>
+<h2 id="estructura-general-del-proyecto">0:35 - 1:30 | Estructura
+general del proyecto</h2>
+<p>Texto para leer: La arquitectura del proyecto tiene cuatro bloques
+principales. Primero, el analisis lexico con JFlex. Segundo, el analisis
+sintactico con CUP. Tercero, la evaluacion semantica de operaciones.
+Cuarto, la generacion del reporte HTML final.</p>
+<p>En pantalla mostrar, en este orden: - <a
+href="src/main/jflex/analizador.flex">src/main/jflex/analizador.flex</a>
+- <a href="src/main/cup/analizador.cup">src/main/cup/analizador.cup</a>
+- <a
+href="src/main/java/com/compilador/analizador/EvaluadorSemantico.java">src/main/java/com/compilador/analizador/EvaluadorSemantico.java</a>
+- <a
+href="src/main/java/com/compilador/analizador/GeneradorReporteHtml.java">src/main/java/com/compilador/analizador/GeneradorReporteHtml.java</a></p>
+<h2 id="explicacion-del-lexico-y-sintactico">1:30 - 2:30 | Explicacion
+del lexico y sintactico</h2>
+<p>Texto para leer: En el lexer, definido con JFlex, se reconocen
+numeros, strings y operadores como suma, multiplicacion, division y
+resta. En el parser de CUP se definen terminales y la regla inicial
+start with json, para construir la estructura parseada desde la entrada
+JSON.</p>
+<p>Lineas exactas a señalar: - Clase lexer: <a
+href="src/main/jflex/analizador.flex#L16">%class Lexer</a> - Regla de
+numero: <a href="src/main/jflex/analizador.flex#L83">Numero = …</a> -
+Token suma: <a href="src/main/jflex/analizador.flex#L115">“suma”</a> -
+Token multiplicacion: <a
+href="src/main/jflex/analizador.flex#L116">“multiplicacion”</a> - Token
+division: <a href="src/main/jflex/analizador.flex#L117">“division”</a> -
+Token resta: <a href="src/main/jflex/analizador.flex#L118">“resta”</a> -
+Token string: <a href="src/main/jflex/analizador.flex#L136">regla
+STRING</a> - Terminal NUMERO: <a
+href="src/main/cup/analizador.cup#L35">terminal Double NUMERO;</a> -
+Terminal STRING: <a href="src/main/cup/analizador.cup#L36">terminal
+String STRING;</a> - Terminal SUMA: <a
+href="src/main/cup/analizador.cup#L53">terminal String SUMA;</a> -
+Terminal MULTIPLICACION: <a
+href="src/main/cup/analizador.cup#L54">terminal String
+MULTIPLICACION;</a> - Terminal DIVISION: <a
+href="src/main/cup/analizador.cup#L55">terminal String DIVISION;</a> -
+Terminal RESTA: <a href="src/main/cup/analizador.cup#L56">terminal
+String RESTA;</a> - Inicio de gramatica: <a
+href="src/main/cup/analizador.cup#L85">start with json;</a></p>
+<h2 id="explicacion-de-la-evaluacion-semantica">2:30 - 4:20 |
+Explicacion de la evaluacion semantica</h2>
+<p>Texto para leer: La parte central del proyecto esta en
+EvaluadorSemantico. Primero se parsea el JSON. Luego se evalua
+recursivamente el arbol. Cuando encuentra una operacion, calcula el
+resultado y registra cada paso para el reporte. Esto permite manejar
+estructuras anidadas y producir un historial completo.</p>
+<p>Lineas exactas a explicar: - Clase principal semantica: <a
+href="src/main/java/com/compilador/analizador/EvaluadorSemantico.java#L14">class
+EvaluadorSemantico</a> - Parseo del JSON: <a
+href="src/main/java/com/compilador/analizador/EvaluadorSemantico.java#L24">parsearJson</a>
+- Inicio de evaluacion: <a
+href="src/main/java/com/compilador/analizador/EvaluadorSemantico.java#L31">evaluar(Object
+arbol)</a> - Recorrido recursivo: <a
+href="src/main/java/com/compilador/analizador/EvaluadorSemantico.java#L42">evaluarNodo</a>
+- Evaluacion de operaciones: <a
+href="src/main/java/com/compilador/analizador/EvaluadorSemantico.java#L115">evaluarOperacion</a>
+- Extraccion de operandos: <a
+href="src/main/java/com/compilador/analizador/EvaluadorSemantico.java#L156">extraerOperandos</a></p>
+<p>Tambien mostrar en la misma seccion: - Estructuras de apoyo para
+historial: <a
+href="src/main/java/com/compilador/analizador/HistorialOperaciones.java">HistorialOperaciones</a>
+y <a
+href="src/main/java/com/compilador/analizador/PasoOperacion.java">PasoOperacion</a></p>
+<h2 id="explicacion-de-generacion-html">4:20 - 5:05 | Explicacion de
+generacion HTML</h2>
+<p>Texto para leer: Despues de evaluar, el sistema genera
+automaticamente un HTML en la carpeta salida. El generador construye una
+vista con expresion, resultado final y una tabla paso a paso para
+evidenciar la semantica aplicada.</p>
+<p>Lineas exactas a señalar: - Clase de reporte: <a
+href="src/main/java/com/compilador/analizador/GeneradorReporteHtml.java#L13">class
+GeneradorReporteHtml</a> - Metodo de escritura del archivo: <a
+href="src/main/java/com/compilador/analizador/GeneradorReporteHtml.java#L17">generarReporte</a>
+- Construccion del contenido HTML: <a
+href="src/main/java/com/compilador/analizador/GeneradorReporteHtml.java#L25">construirHtml</a></p>
+<h2 id="flujo-principal-de-la-aplicacion">5:05 - 5:35 | Flujo principal
+de la aplicacion</h2>
+<p>Texto para leer: En Principal esta el flujo del programa por menu.
+Desde aqui se procesan archivos o entradas de prueba y se invoca la
+evaluacion semantica y la generacion del reporte.</p>
+<p>Lineas exactas a señalar: - Clase principal: <a
+href="src/main/java/com/compilador/analizador/Principal.java#L14">class
+Principal</a> - Metodo main: <a
+href="src/main/java/com/compilador/analizador/Principal.java#L19">main</a>
+- Metodo de ejecucion completa: <a
+href="src/main/java/com/compilador/analizador/Principal.java#L147">procesarJson</a></p>
+<h2 id="mostrar-archivos-de-entrada">5:35 - 6:10 | Mostrar archivos de
+entrada</h2>
+<p>Texto para leer: Ahora voy a mostrar las dos entradas de prueba
+oficiales que usa la demostracion.</p>
+<p>Archivos a abrir: - <a
+href="entrada/entrada1.json">entrada/entrada1.json</a> - <a
+href="entrada/entrada2.json">entrada/entrada2.json</a></p>
+<h2 id="demostracion-en-terminal-comandos-exactos">6:10 - 8:40 |
+Demostracion en terminal (comandos exactos)</h2>
+<p>Texto para leer antes de ejecutar: A continuacion ejecutare
+compilacion, pruebas y validacion de integracion para comprobar
+funcionamiento completo hasta fase 6.</p>
+<p>Comandos exactos a ejecutar en cmd, en este orden: 1) cd /d “h:\5
+SEMESTRE” 2) mvn clean package -DskipTests 3) java -cp
+target/analizador-semantico.jar com.compilador.analizador.PruebaLexer 4)
+java -cp target/analizador-semantico.jar
+com.compilador.analizador.PruebaParser 5) java -cp
+target/analizador-semantico.jar
+com.compilador.analizador.PruebaSemantica 6) java -cp
+target/analizador-semantico.jar
+com.compilador.analizador.PruebaIntegracionFase6 7) dir salida</p>
+<p>Texto para leer mientras se ejecuta: - En PruebaLexer validamos
+tokenizacion. - En PruebaParser validamos analisis sintactico. - En
+PruebaSemantica validamos calculo y pasos. - En PruebaIntegracionFase6
+validamos escenario completo y generacion de reportes.</p>
+<p>Archivo de prueba de integracion para mostrar y explicar: - <a
+href="src/main/java/com/compilador/analizador/PruebaIntegracionFase6.java#L7">PruebaIntegracionFase6</a>
+- Main de integracion: <a
+href="src/main/java/com/compilador/analizador/PruebaIntegracionFase6.java#L9">main</a>
+- Metodo por caso: <a
+href="src/main/java/com/compilador/analizador/PruebaIntegracionFase6.java#L33">ejecutarCaso</a></p>
+<h2 id="mostrar-reportes-html-generados">8:40 - 9:20 | Mostrar reportes
+HTML generados</h2>
+<p>Texto para leer: Finalmente muestro los reportes HTML generados
+automaticamente en la carpeta salida. Cada reporte incluye expresion,
+resultado y tabla paso a paso.</p>
+<p>Archivos a abrir en navegador (doble clic): - <a
+href="salida/reporte_integracion_entrada1.html">salida/reporte_integracion_entrada1.html</a>
+- <a
+href="salida/reporte_integracion_entrada2.html">salida/reporte_integracion_entrada2.html</a></p>
+<h2 id="cierre">9:20 - 9:50 | Cierre</h2>
+<p>Texto para leer: Con esto concluye la demostracion. El proyecto
+implementa analisis lexico con JFlex, analisis sintactico con CUP,
+evaluacion semantica recursiva de operaciones en JSON y generacion
+automatica de reportes HTML. Gracias.</p>
+<hr />
+<h2 id="checklist-rapido-antes-de-grabar">Checklist rapido antes de
+grabar</h2>
+<ol type="1">
+<li>Tener abierta la carpeta del proyecto en VS Code.</li>
+<li>Tener lista una terminal cmd en la ruta del proyecto.</li>
+<li>Verificar que existan <a
+href="entrada/entrada1.json">entrada/entrada1.json</a> y <a
+href="entrada/entrada2.json">entrada/entrada2.json</a>.</li>
+<li>Si ya hay reportes viejos en salida, no pasa nada; en video mostrar
+los nuevos tras ejecutar comandos.</li>
+<li>Hablar pausado y leer el guion como esta para mantenerte dentro de 9
+a 10 minutos.</li>
+</ol>
